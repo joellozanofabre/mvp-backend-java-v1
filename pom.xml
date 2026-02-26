@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POM del proyecto NOTISYS
+    Sistema básico de gestión de notificaciones para usuarios autenticados
+    Basado en Spring Boot 4.x y Java 21
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- Versión del modelo POM -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Parent: Spring Boot Starter Parent
+        Gestiona versiones de dependencias automáticamente
+        Configura plugins comunes y buenas prácticas
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.2</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Identificación del proyecto -->
+    <groupId>com.challenge</groupId>
+    <artifactId>notisys</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>notisys</name>
+    <description>
+        Sistema básico de gestión de Notificaciones para usuarios autenticados
+    </description>
+
+    <!-- Información opcional del proyecto -->
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+
+    <!--
+        Propiedades globales del proyecto
+        Se define Java 21 como versión de compilación
+    -->
+    <properties>
+        <java.version>21</java.version>
+        <lombok.version>1.18.30</lombok.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+    </properties>
+
+    <dependencies>
+
+        <!--
+            Starter de Validación
+            Incluye Jakarta Validation + Hibernate Validator
+            Permite usar @Valid, @NotNull, @Size, etc.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            Starter Web MVC
+            Incluye:
+            - Spring MVC
+            - Jackson (JSON)
+            - Tomcat embebido
+            Para construir API REST
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!--
+            DevTools
+            - Recarga automática en desarrollo
+            - Solo en runtime
+            - No se incluye en el artefacto final
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Lombok
+            Reduce código boilerplate:
+            - @Getter
+            - @Setter
+            - @Builder
+            - @RequiredArgsConstructor
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+
+        </dependency>
+
+        <!--
+            Dependencias de Testing para Validación
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Dependencias de Testing para Web MVC
+            Incluye MockMvc y utilidades para testear controllers
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            MapStruct       Framework para mapeo entre objetos:
+            - DTO -> Entity
+            - Entity -> DTO
+            Genera código en compilación (no usa reflexión)
+        -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${mapstruct.version}</version>
+        </dependency>
+
+        <!--
+            Binding entre Lombok y MapStruct
+            Permite que MapStruct funcione correctamente
+            con clases anotadas con Lombok (@Builder, etc.)
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok-mapstruct-binding</artifactId>
+            <version>0.2.0</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!--
+                Plugin del compilador Maven
+                Configura annotation processors (Lombok)
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+
+                    <annotationProcessorPaths>
+
+                        <!-- Lombok -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+
+                        <!-- MapStruct processor -->
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+
+                        <!-- Binding Lombok + MapStruct -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>0.2.0</version>
+                        </path>
+
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+
+        </plugins>
+    </build>
+
+</project>
